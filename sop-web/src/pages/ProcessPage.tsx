@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { APP_NAME } from '../brand'
 import { StepIllustration } from '../components/Illustrations'
 import { useSop } from '../state/SopStore'
 
@@ -18,7 +19,7 @@ export function ProcessPage() {
   return (
     <div className="page process">
       <nav className="crumb" aria-label="面包屑">
-        <Link to="/">工站 SOP</Link>
+        <Link to="/">{APP_NAME}</Link>
         <span>/</span>
         <span>
           第 {process.sequence} 站 · {process.name}

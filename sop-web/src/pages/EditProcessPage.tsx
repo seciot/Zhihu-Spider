@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { APP_NAME } from '../brand'
 import { AnnotationEditor } from '../components/AnnotationEditor'
 import { ILLUSTRATION_OPTIONS, SKILL_LEVELS } from '../data/types'
 import type { IllustrationKind, Process, ProcessStep, QcPoint } from '../data/types'
@@ -180,7 +181,7 @@ export function EditProcessPage() {
   return (
     <div className="page edit">
       <nav className="crumb" aria-label="面包屑">
-        <Link to="/">工站 SOP</Link>
+        <Link to="/">{APP_NAME}</Link>
         <span>/</span>
         <Link to={`/process/${draft.id}`}>{draft.name}</Link>
         <span>/</span>

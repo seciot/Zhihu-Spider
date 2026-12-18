@@ -1,4 +1,5 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { APP_NAME, APP_TAGLINE } from './brand'
 import { EditProcessPage } from './pages/EditProcessPage'
 import { HomePage } from './pages/HomePage'
 import { PrintPage } from './pages/PrintPage'
@@ -19,7 +20,7 @@ export default function App() {
         <header className="topbar">
           <Link className="topbar__brand" to="/">
             <span className="topbar__mark">SOP</span>
-            <span className="topbar__name">自动化 SOP 工具</span>
+            <span className="topbar__name">{APP_NAME}</span>
           </Link>
           <nav className="topbar__nav" aria-label="主导航">
             <Link to="/">工序总览</Link>
@@ -40,7 +41,9 @@ export default function App() {
       </main>
       {!isPrint && (
         <footer className="footer">
-          <p>工厂生产自动化 SOP 工具 · 工序可编辑 · 附图可注释 · A4 可打印</p>
+          <p>
+            {APP_NAME} · {APP_TAGLINE}
+          </p>
         </footer>
       )}
     </div>

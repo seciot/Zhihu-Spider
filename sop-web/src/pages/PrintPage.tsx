@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { APP_NAME, APP_SUBTITLE } from '../brand'
 import { StepIllustration } from '../components/Illustrations'
 import { useSop } from '../state/SopStore'
 
@@ -58,6 +59,10 @@ function PrintCard({ processId }: { processId: string }) {
         <div className="print-card__brand">
           <span className="print-card__mark">SOP</span>
           <div>
+            <p className="print-card__app">
+              {APP_NAME}
+              <span className="print-card__app-sub"> · {APP_SUBTITLE}</span>
+            </p>
             <p className="print-card__line">{process.line}</p>
             <h1>
               {process.code} · {process.name}

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { APP_NAME, APP_SUBTITLE, APP_TAGLINE } from '../brand'
 import { useSop } from '../state/SopStore'
 
 export function HomePage() {
@@ -58,12 +59,13 @@ export function HomePage() {
             SOP
           </span>
           <div>
-            <p className="hero__eyebrow">自动化 SOP 工具</p>
-            <h1 className="hero__title">工站 SOP</h1>
+            <p className="hero__eyebrow">{APP_SUBTITLE}</p>
+            <h1 className="hero__title">{APP_NAME}</h1>
           </div>
         </div>
         <p className="hero__lead">
-          录入与编辑工序文案、在附图上标注箭头/序号/文字/关键点，并打印 A4 工艺卡。数据保存在本机浏览器，可导出备份。
+          {APP_TAGLINE}
+          。录入与编辑工序文案、在附图上标注箭头/序号/文字/关键点，并打印 A4 工艺卡。数据保存在本机浏览器，可导出备份。
         </p>
         <div className="hero__meta">
           <span>{line.name}</span>
