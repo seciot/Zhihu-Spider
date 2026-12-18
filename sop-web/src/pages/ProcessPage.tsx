@@ -1,9 +1,10 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { getProcess, getProcessIndex, processes } from '../data/processes'
 import { StepIllustration } from '../components/Illustrations'
+import { useSop } from '../state/SopStore'
 
 export function ProcessPage() {
   const { id } = useParams<{ id: string }>()
+  const { processes, getProcess, getProcessIndex } = useSop()
   const process = id ? getProcess(id) : undefined
 
   if (!process) {
@@ -31,7 +32,17 @@ export function ProcessPage() {
           <span className="tag">{process.skillLevel}</span>
           <span className="tag tag--muted">{process.revision}</span>
         </div>
-        <h1>{process.name}</h1>
+        <div className="process__title-row">
+          <h1>{process.name}</h1>
+          <div className="process__actions">
+            <Link className="btn btn--ghost" to={`/edit/${process.id}`}>
+              编辑工序
+            </Link>
+            <Link className="btn btn--primary" to={`/print/${process.id}`}>
+              打印工艺卡
+            </Link>
+          </div>
+        </div>
         <p className="process__station">
           {process.station} · {process.line}
         </p>
@@ -139,7 +150,7 @@ export function ProcessPage() {
       <section className="steps" aria-labelledby="steps-heading">
         <div className="section-head">
           <h2 id="steps-heading">作业步骤 · 附图指引</h2>
-          <p>每步配产线示意图与关键标注；步骤中体现与上/下游工位的交接。</p>
+          <p>每步配示意图与图上注释；可在编辑页修改文案并打标注。</p>
         </div>
         <ol className="steps__list">
           {process.steps.map((step, i) => (
@@ -156,6 +167,7 @@ export function ProcessPage() {
                 kind={step.illustration}
                 title={step.title}
                 callouts={step.callouts}
+                annotations={step.annotations}
               />
             </li>
           ))}
