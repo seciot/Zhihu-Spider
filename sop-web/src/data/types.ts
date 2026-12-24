@@ -41,6 +41,7 @@ export type IllustrationKind =
   | 'machine'
   | 'process-qc'
   | 'pack'
+  | 'polymer-label'
   | 'handoff'
 
 export type Process = {
@@ -78,6 +79,7 @@ export const ILLUSTRATION_OPTIONS: { value: IllustrationKind; label: string }[] 
   { value: 'machine', label: '加工/紧固示意' },
   { value: 'process-qc', label: '过程检示意' },
   { value: 'pack', label: '包装示意' },
+  { value: 'polymer-label', label: '聚合物标签示意' },
   { value: 'handoff', label: '过站移交示意' },
 ]
 

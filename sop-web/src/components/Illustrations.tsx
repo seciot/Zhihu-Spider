@@ -201,6 +201,35 @@ function renderScene(kind: IllustrationKind) {
           </text>
         </g>
       )
+    case 'polymer-label':
+      return (
+        <g>
+          <rect x="48" y="70" width="200" height="130" rx="10" className="illu-surface" />
+          <text x="68" y="100" className="illu-label">
+            MODE: PAPER55
+          </text>
+          <rect x="68" y="112" width="160" height="18" rx="2" className="illu-box" />
+          <rect x="68" y="136" width="160" height="18" rx="2" className="illu-box" />
+          <rect x="68" y="160" width="160" height="18" rx="2" className="illu-box" />
+          <rect x="280" y="78" width="70" height="44" rx="4" className="illu-ok" />
+          <text x="298" y="106" className="illu-label-sm">
+            OK
+          </text>
+          <rect x="280" y="140" width="70" height="44" rx="4" className="illu-accent" />
+          <text x="298" y="168" className="illu-label-sm">
+            NG
+          </text>
+          <text x="360" y="108" className="illu-label-sm">
+            对应
+          </text>
+          <text x="360" y="168" className="illu-label-sm">
+            弹窗
+          </text>
+          <text x="90" y="240" className="illu-label">
+            聚合物标签 · 按项目核对工单 IMEI
+          </text>
+        </g>
+      )
     case 'handoff':
       return (
         <g>
