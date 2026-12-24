@@ -45,7 +45,7 @@ function loadPersisted(): Persisted {
     }
     return {
       line: parsed.line,
-      processes: parsed.processes.map(normalizeProcess),
+      processes: ensureSeedStations(parsed.processes.map(normalizeProcess)),
     }
   } catch {
     return { line: SEED_LINE, processes: structuredClone(SEED_PROCESSES) }
@@ -71,6 +71,16 @@ function normalizeProcess(p: Process): Process {
 
 function persist(data: Persisted) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+}
+
+/** 本机已有工序时补入新增样例工位（如聚合物标签），避免旧缓存缺站 */
+function ensureSeedStations(processes: Process[]): Process[] {
+  const ids = new Set(processes.map((p) => p.id))
+  const missing = SEED_PROCESSES.filter((p) => !ids.has(p.id)).map((p) =>
+    structuredClone(normalizeProcess(p)),
+  )
+  if (missing.length === 0) return processes
+  return [...processes, ...missing].sort((a, b) => a.sequence - b.sequence)
 }
 
 function uid(prefix: string) {

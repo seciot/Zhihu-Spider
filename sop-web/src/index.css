@@ -1133,6 +1133,12 @@ select {
   border-radius: 2px;
 }
 
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  padding: 0;
+}
+
 textarea {
   resize: vertical;
   min-height: 4rem;
@@ -1654,5 +1660,199 @@ select:focus {
 
   .illustration__canvas {
     break-inside: avoid;
+  }
+
+  .label-print-root .poly-label {
+    box-shadow: none;
+  }
+}
+
+/* —— 聚合物标签工位 —— */
+.polymer__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.polymer__lead {
+  max-width: 46rem;
+  color: var(--ink-soft);
+}
+
+.polymer__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.polymer__option {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.polymer__option.is-active {
+  background: var(--teal);
+  color: #f2efe7;
+  border-color: var(--teal-deep);
+}
+
+.polymer__option--custom.is-active {
+  background: var(--ink-soft);
+}
+
+.polymer__project-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto auto;
+  gap: 0.65rem;
+  align-items: end;
+}
+
+.polymer__dup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.5rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.polymer__scan {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.polymer__section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.poly-label {
+  background: #fff;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 0.85rem 1rem 0.75rem;
+  max-width: 28rem;
+  color: #111;
+}
+
+.poly-label__test {
+  margin: 0 0 0.4rem;
+  color: var(--signal);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.poly-label__mode {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.poly-label__spec {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
+}
+
+.poly-label__spec td {
+  border: 1px solid #222;
+  padding: 0.22rem 0.4rem;
+}
+
+.poly-label__ops {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.poly-label__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.poly-label__project {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.poly-label--custom .poly-label__custom-body {
+  min-height: 4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.poly-row--ok td:nth-child(2) {
+  color: var(--ok);
+}
+
+.poly-row--ng td:nth-child(2) {
+  color: var(--signal);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 40, 41, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  padding: 1rem;
+}
+
+.modal {
+  background: #fff;
+  border: 2px solid var(--teal);
+  padding: 1.15rem 1.25rem;
+  width: min(28rem, 100%);
+  box-shadow: var(--shadow);
+}
+
+.modal--ok {
+  border-color: var(--ok);
+}
+
+.modal--ng {
+  border-color: var(--signal);
+}
+
+.modal h2 {
+  margin-bottom: 0.45rem;
+}
+
+.modal--ok h2 {
+  color: var(--ok);
+}
+
+.modal--ng h2 {
+  color: var(--signal);
+}
+
+.modal .btn {
+  margin-top: 0.85rem;
+}
+
+.label-print-sheet {
+  background: #fff;
+  padding: 1rem;
+}
+
+@media (max-width: 820px) {
+  .polymer__project-row {
+    grid-template-columns: 1fr;
   }
 }
