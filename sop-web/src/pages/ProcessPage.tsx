@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { APP_NAME } from '../brand'
+import { ProcessAnnotationModal } from '../components/ProcessAnnotationModal'
 import { StepIllustration } from '../components/Illustrations'
 import { useSop } from '../state/SopStore'
 
@@ -7,6 +9,7 @@ export function ProcessPage() {
   const { id } = useParams<{ id: string }>()
   const { processes, getProcess, getProcessIndex } = useSop()
   const process = id ? getProcess(id) : undefined
+  const [annotateOpen, setAnnotateOpen] = useState(false)
 
   if (!process) {
     return <Navigate to="/" replace />
@@ -36,6 +39,14 @@ export function ProcessPage() {
         <div className="process__title-row">
           <h1>{process.name}</h1>
           <div className="process__actions">
+            <button
+              type="button"
+              className="btn btn--ghost"
+              data-annotate={process.id}
+              onClick={() => setAnnotateOpen(true)}
+            >
+              图注弹窗
+            </button>
             <Link className="btn btn--ghost" to={`/edit/${process.id}`}>
               编辑工序
             </Link>
@@ -151,7 +162,7 @@ export function ProcessPage() {
       <section className="steps" aria-labelledby="steps-heading">
         <div className="section-head">
           <h2 id="steps-heading">作业步骤 · 附图指引</h2>
-          <p>每步配示意图与图上注释；可在编辑页修改文案并打标注。</p>
+          <p>每步配示意图与图上注释。可用「图注弹窗」只改本工序附图注释，并单独打印。</p>
         </div>
         <ol className="steps__list">
           {process.steps.map((step, i) => (
@@ -221,6 +232,14 @@ export function ProcessPage() {
           <span />
         )}
       </nav>
+
+      {annotateOpen && (
+        <ProcessAnnotationModal
+          key={process.id}
+          processId={process.id}
+          onClose={() => setAnnotateOpen(false)}
+        />
+      )}
     </div>
   )
 }

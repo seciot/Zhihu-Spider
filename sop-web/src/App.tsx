@@ -1,4 +1,4 @@
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { APP_NAME, APP_TAGLINE } from './brand'
 import { EditProcessPage } from './pages/EditProcessPage'
 import { HomePage } from './pages/HomePage'
@@ -42,7 +42,7 @@ export default function App() {
       <main id="main" tabIndex={-1} className={isPrint ? 'main--print' : undefined}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/process/:id" element={<ProcessPage />} />
+          <Route path="/process/:id" element={<ProcessRoute />} />
           <Route path="/edit/:id" element={<EditProcessPage />} />
           <Route path="/print/:id" element={<PrintPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -57,4 +57,9 @@ export default function App() {
       )}
     </div>
   )
+}
+
+function ProcessRoute() {
+  const { id } = useParams<{ id: string }>()
+  return <ProcessPage key={id} />
 }

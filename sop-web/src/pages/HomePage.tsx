@@ -1,11 +1,14 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { APP_NAME, APP_SUBTITLE, APP_TAGLINE } from '../brand'
+import { ProcessAnnotationModal } from '../components/ProcessAnnotationModal'
 import { useSop } from '../state/SopStore'
 
 export function HomePage() {
   const navigate = useNavigate()
-  const { line, processes, updateLine, resetToSeed, exportJson, importJson } = useSop()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const annotateId = searchParams.get('annotate')
+  const { line, processes, updateLine, resetToSeed, exportJson, importJson, getProcess } = useSop()
   const fileRef = useRef<HTMLInputElement>(null)
   const [lineEditing, setLineEditing] = useState(false)
   const [lineName, setLineName] = useState(line.name)
@@ -49,6 +52,18 @@ export function HomePage() {
     if (!window.confirm('恢复为出厂样例工序？当前本机编辑将被覆盖。')) return
     resetToSeed()
     setMsg('已恢复样例数据')
+  }
+
+  const openAnnotate = (id: string) => {
+    const next = new URLSearchParams(searchParams)
+    next.set('annotate', id)
+    setSearchParams(next)
+  }
+
+  const closeAnnotate = () => {
+    const next = new URLSearchParams(searchParams)
+    next.delete('annotate')
+    setSearchParams(next, { replace: true })
   }
 
   return (
@@ -165,7 +180,7 @@ export function HomePage() {
       <section className="catalog" aria-labelledby="catalog-heading">
         <div className="section-head">
           <h2 id="catalog-heading">工序列表</h2>
-          <p>每道工序可查看、编辑文案与图注，或打印单页工艺卡。</p>
+          <p>每道工序可单独弹窗编辑附图注释，并单独打印含附图与注释的工艺卡。</p>
         </div>
         <ul className="catalog__list">
           {processes.map((p) => (
@@ -191,6 +206,14 @@ export function HomePage() {
                   </span>
                   <div className="catalog__links">
                     <Link to={`/process/${p.id}`}>查看</Link>
+                    <button
+                      type="button"
+                      className="catalog__link-btn"
+                      data-annotate={p.id}
+                      onClick={() => openAnnotate(p.id)}
+                    >
+                      图注弹窗
+                    </button>
                     <Link to={`/edit/${p.id}`}>编辑</Link>
                     <Link to={`/print/${p.id}`}>打印</Link>
                   </div>
@@ -205,6 +228,14 @@ export function HomePage() {
           </p>
         )}
       </section>
+
+      {annotateId && getProcess(annotateId) && (
+        <ProcessAnnotationModal
+          key={annotateId}
+          processId={annotateId}
+          onClose={closeAnnotate}
+        />
+      )}
     </div>
   )
 }

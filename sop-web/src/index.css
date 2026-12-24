@@ -1029,10 +1029,21 @@ main {
   font-size: 0.88rem;
 }
 
-.catalog__links a {
+.catalog__links a,
+.catalog__link-btn {
   color: var(--teal);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.catalog__link-btn {
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .process__title-row {
@@ -1624,6 +1635,92 @@ select:focus {
   }
 }
 
+/* —— 工序图注弹窗 —— */
+.anno-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.anno-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(15, 40, 41, 0.55);
+  cursor: pointer;
+}
+
+.anno-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
+  max-height: min(92vh, 960px);
+  overflow: auto;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+.anno-modal__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--amber);
+}
+
+.anno-modal__kicker {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--teal-mid);
+  letter-spacing: 0.06em;
+  margin: 0 0 0.2rem;
+}
+
+.anno-modal__head h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+
+.anno-modal__hint {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  max-width: 36rem;
+}
+
+.anno-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.anno-modal__body {
+  margin-top: 0.25rem;
+}
+
+.anno-modal__step-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.anno-modal__print-preview {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+}
+
+.anno-modal__print-sheet {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4 portrait;
@@ -1662,4 +1759,21 @@ select:focus {
     break-inside: avoid;
   }
 
+  /* 弹窗内打印：只输出当前工序工艺卡 */
+  body.print-from-anno-modal .app-shell,
+  body.print-from-anno-modal .anno-modal__backdrop,
+  body.print-from-anno-modal .anno-modal__panel {
+    display: none !important;
+  }
+
+  body.print-from-anno-modal .anno-modal {
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    inset: auto !important;
+  }
+
+  body.print-from-anno-modal .anno-modal__print-sheet {
+    display: block !important;
+  }
 }
