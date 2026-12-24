@@ -36,11 +36,6 @@ export function ProcessPage() {
         <div className="process__title-row">
           <h1>{process.name}</h1>
           <div className="process__actions">
-            {process.id === 'polymer-label' && (
-              <Link className="btn btn--primary" to="/polymer-label">
-                进入扫码工位
-              </Link>
-            )}
             <Link className="btn btn--ghost" to={`/edit/${process.id}`}>
               编辑工序
             </Link>

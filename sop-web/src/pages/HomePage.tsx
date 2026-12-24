@@ -78,9 +78,6 @@ export function HomePage() {
         <button type="button" className="btn btn--primary" onClick={handleNew}>
           新建工序
         </button>
-        <Link className="btn btn--primary" to="/polymer-label">
-          聚合物标签扫码
-        </Link>
         <Link className="btn btn--ghost" to="/print/all">
           打印全部工艺卡
         </Link>
