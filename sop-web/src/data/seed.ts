@@ -3,7 +3,7 @@ import type { LineMeta, Process } from './types'
 export const SEED_LINE: LineMeta = {
   name: 'A 线 · 精密组件装配产线',
   overview:
-    '本样例按整条产线物料流向编排，非离散单机台演示。各工位首尾衔接：合格物料放行后上线，装配加工完成后过程检拦截不良，合格品再进入包装入库与聚合物标签扫码核对。可编辑工序文案、附图注释，并打印工艺卡。',
+    '本样例按整条产线物料流向编排，非离散单机台演示。各工位首尾衔接：合格物料放行后上线，装配加工完成后过程检拦截不良，合格品再进入包装入库。可编辑工序文案、附图注释，并打印工艺卡。',
 }
 
 /** 初始样例：5 道连贯工序；部分步骤预置示范注释 */
@@ -508,7 +508,7 @@ export const SEED_PROCESSES: Process[] = [
     line: SEED_LINE.name,
     sequence: 5,
     upstream: '过程检（须 PASS 绿标）',
-    downstream: '聚合物标签工位',
+    downstream: '成品仓 / 发运',
     cycleTime: '2.5 分钟 / 台',
     skillLevel: '初级',
     purpose:
@@ -583,103 +583,5 @@ export const SEED_PROCESSES: Process[] = [
     ],
     revision: 'Rev.A / 2025-08',
     owner: '仓储部 · 孙凯',
-  },
-  {
-    id: 'polymer-label',
-    code: 'SOP-A06',
-    name: '聚合物标签',
-    station: '包装 · 聚合物标签工位',
-    line: SEED_LINE.name,
-    sequence: 6,
-    upstream: '包装入库（合格品）',
-    downstream: '成品仓 / 发运',
-    cycleTime: '按项目工单扫码核对',
-    skillLevel: '初级',
-    purpose:
-      '在聚合物标签工位按当前项目核对扫码数据与工单 IMEI：对应则 OK 入账，不对应则 NG 并弹窗拦截。扫码记录只保存在所选项目下，同一数据多次扫码只保留最后一次。',
-    prerequisites: [
-      '已选择正确项目，工单 IMEI 已载入本项目',
-      '扫码枪可正常输入，打印机可做打印测试',
-      '作业前确认标签为聚合物标签（PAPER55 规格贴）',
-    ],
-    tools: ['扫码枪', '标签打印机', '工位电脑'],
-    materials: ['聚合物标签（PAPER55 规格贴）', '本项目工单'],
-    safety: ['打印测试时远离出纸口', '工位台面保持干燥'],
-    notes: [
-      '必须先选项目再扫码，禁止把扫码数据记到其他项目',
-      '扫码 IMEI 与本项目工单对应才 OK；对不上为 NG，须看弹窗处理',
-      '中途可能重复扫码：同一数据只保存一次，再次扫到保留最后一次，禁止留下多条相同记录',
-      '开班或换纸后先做打印测试，确认版式与出纸正常再批量作业',
-      '除「自定义」外的选项均适用上述规则，并提供「允许单个重」：默认关闭时禁止重复保存；开启后允许单个号码重复保存',
-      '「自定义」只做自由排版与打印，不套用扫码校验、去重与允许单个重',
-    ],
-    steps: [
-      {
-        id: 'pl-1',
-        title: '选择项目并核对工单',
-        detail:
-          '在聚合物标签界面选择当前项目，确认工单号与 IMEI 清单属于本项目。不同项目的工单与扫码记录互不串用。',
-        illustration: 'polymer-label',
-        callouts: ['先选项目', '工单属本项目'],
-      },
-      {
-        id: 'pl-2',
-        title: '打印测试',
-        detail:
-          '点击「打印测试」，核对本项目聚合物标签（PAPER55 规格贴）版式、边距与出纸。测试页标明非正式量产。',
-        illustration: 'polymer-label',
-        callouts: ['先测后打', '核对版式'],
-      },
-      {
-        id: 'pl-3',
-        title: '扫码与工单 IMEI 核对',
-        detail:
-          '扫描产品或标签上的 IMEI。与当前项目工单 IMEI 对应则弹窗 OK 并保存；对应不上则弹窗 NG。扫码数据写入当前项目。',
-        illustration: 'polymer-label',
-        callouts: ['对应才 OK', 'NG 弹窗'],
-      },
-      {
-        id: 'pl-4',
-        title: '重复扫码与允许单个重',
-        detail:
-          '中途可能对同一数据扫多次。默认禁止重复保存，每个数据只留最后一次。除自定义外的选项可勾选「允许单个重」，开启后同一号码再次扫入会再保存一条。自定义不套用本步规则。',
-        illustration: 'handoff',
-        callouts: ['默认去重', '允许单个重'],
-      },
-    ],
-    qcPoints: [
-      {
-        id: 'pl-q1',
-        label: '项目隔离',
-        standard: '扫码记录只出现在当前所选项目',
-        method: '切换项目核对列表',
-      },
-      {
-        id: 'pl-q2',
-        label: 'IMEI 对应',
-        standard: '扫码数据与本项目工单 IMEI 对应为 OK，否则 NG 并弹窗',
-        method: '逐只扫码判定',
-      },
-      {
-        id: 'pl-q3',
-        label: '禁止重复保存',
-        standard: '同一数据仅一条记录，保留最后一次',
-        method: '重复扫码后核对手表',
-      },
-      {
-        id: 'pl-q4',
-        label: '打印测试',
-        standard: '受规则选项的测试页可打出对应版式；自定义除外',
-        method: '打印测试页目视',
-      },
-      {
-        id: 'pl-q5',
-        label: '允许单个重',
-        standard: '默认关闭时同一数据一条；开启后允许重复保存。自定义无此开关',
-        method: '开关前后重复扫同一号码',
-      },
-    ],
-    revision: 'Rev.A / 2026-12',
-    owner: '包装 · 聚合物标签',
   },
 ]

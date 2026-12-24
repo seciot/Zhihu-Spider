@@ -43,9 +43,13 @@ function loadPersisted(): Persisted {
     if (!parsed?.line?.name || !Array.isArray(parsed.processes)) {
       return { line: SEED_LINE, processes: structuredClone(SEED_PROCESSES) }
     }
+    const line =
+      parsed.line.overview === OLD_POLYMER_OVERVIEW
+        ? { ...parsed.line, overview: SEED_LINE.overview }
+        : parsed.line
     return {
-      line: parsed.line,
-      processes: ensureSeedStations(parsed.processes.map(normalizeProcess)),
+      line,
+      processes: dropRemovedStations(ensureSeedStations(parsed.processes.map(normalizeProcess))),
     }
   } catch {
     return { line: SEED_LINE, processes: structuredClone(SEED_PROCESSES) }
@@ -73,7 +77,10 @@ function persist(data: Persisted) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
 }
 
-/** 本机已有工序时补入新增样例工位（如聚合物标签），避免旧缓存缺站 */
+const OLD_POLYMER_OVERVIEW =
+  '本样例按整条产线物料流向编排，非离散单机台演示。各工位首尾衔接：合格物料放行后上线，装配加工完成后过程检拦截不良，合格品再进入包装入库与聚合物标签扫码核对。可编辑工序文案、附图注释，并打印工艺卡。'
+
+/** 本机已有工序时补入新增样例工位，避免旧缓存缺站 */
 function ensureSeedStations(processes: Process[]): Process[] {
   const ids = new Set(processes.map((p) => p.id))
   const missing = SEED_PROCESSES.filter((p) => !ids.has(p.id)).map((p) =>
@@ -81,6 +88,17 @@ function ensureSeedStations(processes: Process[]): Process[] {
   )
   if (missing.length === 0) return processes
   return [...processes, ...missing].sort((a, b) => a.sequence - b.sequence)
+}
+
+/** 去掉已下线的聚合物标签工位，并恢复包装站的下游去向 */
+function dropRemovedStations(processes: Process[]): Process[] {
+  return processes
+    .filter((p) => p.id !== 'polymer-label')
+    .map((p) =>
+      p.id === 'pack' && p.downstream.includes('聚合物')
+        ? { ...p, downstream: '成品仓 / 发运' }
+        : p,
+    )
 }
 
 function uid(prefix: string) {
@@ -227,7 +245,7 @@ export function SopProvider({ children }: { children: ReactNode }) {
         if (!parsed?.line?.name || !Array.isArray(parsed.processes)) {
           return { ok: false as const, error: 'JSON 格式无效：需要 line 与 processes' }
         }
-        commit(parsed.line, parsed.processes.map(normalizeProcess))
+        commit(parsed.line, dropRemovedStations(parsed.processes.map(normalizeProcess)))
         return { ok: true as const }
       } catch {
         return { ok: false as const, error: '无法解析 JSON' }
