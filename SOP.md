@@ -8,4 +8,14 @@ npm install
 npm run dev
 ```
 
+Windows 桌面版（Electron）打包：
+
+```bash
+cd sop-web
+npm install
+npm run pack:win
+```
+
+产物：`sop-web/release/SOP作业流程EXE.exe`（便携双击）与 `SOP作业流程EXE-Setup.exe`（安装包）。
+
 详见 [`sop-web/README.md`](./sop-web/README.md)。

@@ -1,13 +1,64 @@
 {
-  "name": "sop-web",
+  "name": "sop-workflow-exe",
+  "productName": "SOP作业流程EXE",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "工厂产线 SOP 作业标准桌面程序",
+  "author": "SOP作业流程EXE",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:start": "electron .",
+    "pack:win": "npm run build && electron-builder --win portable nsis --x64",
+    "pack:linux": "npm run build && electron-builder --linux dir --x64"
+  },
+  "build": {
+    "appId": "com.sop.workflow.exe",
+    "productName": "SOP作业流程EXE",
+    "copyright": "Copyright © SOP作业流程EXE",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "icon": "build/icon.png",
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SOP作业流程EXE.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "SOP作业流程EXE",
+      "uninstallDisplayName": "SOP作业流程EXE",
+      "artifactName": "SOP作业流程EXE-Setup.exe"
+    },
+    "linux": {
+      "target": ["dir"],
+      "category": "Office",
+      "executableName": "sop-workflow-exe"
+    }
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -19,6 +70,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"

@@ -17,7 +17,16 @@ export default function App() {
 
   return (
     <div className={`app-shell${isPrint ? ' app-shell--print' : ''}`}>
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault()
+          const main = document.getElementById('main')
+          main?.scrollIntoView()
+          main?.focus()
+        }}
+      >
         跳到主要内容
       </a>
       {!isPrint && (
@@ -35,7 +44,7 @@ export default function App() {
           <p className="topbar__line">{line.name}</p>
         </header>
       )}
-      <main id="main" className={isPrint ? 'main--print' : undefined}>
+      <main id="main" tabIndex={-1} className={isPrint ? 'main--print' : undefined}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/process/:id" element={<ProcessPage />} />
