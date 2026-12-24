@@ -30,6 +30,22 @@ npm run build
 npm run preview
 ```
 
+## 打包 Windows EXE
+
+在 `sop-web` 目录：
+
+```bash
+npm install
+npm run pack:win
+```
+
+产物在 `sop-web/release/`：
+
+- `SOP作业流程EXE.exe`：便携版，双击打开
+- `SOP作业流程EXE-Setup.exe`：安装包
+
+桌面壳使用 Electron，窗口内界面与 Web 版一致（工序编辑、图注、打印、聚合物标签扫码）。
+
 ## 信息架构
 
 | 路由 | 说明 |

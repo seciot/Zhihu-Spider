@@ -13,8 +13,8 @@
   --ok: #2f7d4a;
   --line: rgba(26, 35, 48, 0.14);
   --shadow: 0 18px 40px rgba(15, 40, 41, 0.12);
-  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-display: 'Chakra Petch', 'Noto Sans SC', sans-serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif;
+  --font-display: 'Chakra Petch', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   --radius: 6px;
   --max: 1100px;
   color: var(--ink);
